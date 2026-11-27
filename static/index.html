@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Redaksi PII | Editor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>Redaksi PII</b><small>Ruang Kerja Editor</small></div>
+  <div class="identity"><span id="userBadge"></span><a id="loginBtn" class="btn main" href="/auth/google/login">Masuk dengan Google</a><button id="logoutBtn" class="btn secondary" hidden>Keluar</button></div>
+</header>
+<div class="steps"><span id="step1" class="active">1. Unggah</span><span id="step2">2. Tinjau temuan</span><span id="step3">3. Redaksi akhir</span></div>
+<main>
+<section id="loginPanel" class="notice">
+  <h1>Masuk untuk memulai</h1><p>Hanya akun editor yang terdaftar dan terverifikasi yang dapat mengakses dokumen.</p>
+</section>
+<section id="workspace" hidden>
+  <div id="uploadPanel" class="upload panel">
+    <h1>Unggah dokumen</h1>
+    <p>Setiap dokumen diproses secara terpisah. Maksimal 25 MiB. PDF maksimal 50 halaman.</p>
+    <label class="filepick" for="fileInput">Pilih dokumen</label><input id="fileInput" type="file" accept=".pdf,.txt,.docx,.xlsx,.png,.jpg,.jpeg">
+    <p class="hint">Format: PDF, TXT, DOCX, XLSX, PNG, JPG. Dokumen tersimpan sementara hingga 1 jam atau dihapus setelah unduhan.</p>
+  </div>
+  <section id="progressPanel" class="panel" hidden>
+    <div class="rowBetween"><h2>Memproses dokumen</h2><button id="cancelProcessing" class="btn secondary">Hapus dokumen</button></div>
+    <p id="filenameInfo"></p><p id="phaseText" aria-live="polite"></p>
+    <div class="bar" role="progressbar" aria-label="Progres pemrosesan"><span id="progressBar"></span></div>
+    <p class="hint">Status diperiksa berkala. Pengguna lain tetap dapat mengunggah dan meninjau dokumen tanpa menunggu proses ini.</p>
+  </section>
+  <div id="reviewPanel" class="editorLayout" hidden>
+    <aside class="side panel">
+      <h2>Temuan Data Pribadi <span id="entityCount"></span></h2>
+      <input id="search" type="search" placeholder="Cari kategori atau isi temuan" aria-label="Cari temuan">
+      <details open><summary>Kategori yang disertakan</summary><div id="categoryList" class="categoryList"></div></details>
+      <h3>Temuan</h3><div id="entityList" class="entityList"></div>
+      <form id="manualForm" class="manualForm">
+        <label for="manualText">Tambahkan teks PII yang terlewat</label><input id="manualText" maxlength="300" required placeholder="Ketik teks tepat sesuai dokumen">
+        <label for="manualCategory">Kategori</label><select id="manualCategory"></select>
+        <button type="submit" class="btn secondary">Tambah temuan manual</button>
+      </form>
+      <button id="redactButton" class="btn main full">Finalisasi dan verifikasi redaksi</button>
+      <button id="deleteButton" class="btn dangerous full">Batalkan dan hapus dokumen</button>
+    </aside>
+    <section class="documentPane panel">
+      <div class="rowBetween"><h2 id="docTitle">Pratinjau dokumen</h2><span id="pageCount"></span></div>
+      <p class="hint">Klik temuan untuk mengubah keputusan redaksi. Periksa juga data yang belum terdeteksi secara otomatis.</p>
+      <div id="pagesHost" class="pages"></div><div id="lazySentinel" class="sentinel"></div>
+    </section>
+  </div>
+  <section id="completePanel" class="panel" hidden>
+    <h2>Verifikasi berhasil</h2><p>Dokumen telah melalui sanitasi dan pemeriksaan ulang. File hanya dapat diunduh dari akun Anda.</p>
+    <button id="downloadButton" class="btn main">Unduh hasil redaksi dan hapus dari server</button>
+    <p class="hint">Data sementara dibersihkan setelah respons unduhan dikirim.</p>
+  </section>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</section>
+</main>
+</body>
+</html>

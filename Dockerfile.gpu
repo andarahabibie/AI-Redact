@@ -1,0 +1,18 @@
+# GPU worker. ONNX Runtime 1.26 requires CUDA 12.8 / cuDNN 9.
+FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
+ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \
+    libgomp1 libgl1 libglib2.0-0 ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+COPY requirements.txt requirements-gpu.txt ./
+RUN pip install --upgrade pip && pip install -r requirements.txt \
+ && pip uninstall -y onnxruntime && pip install -r requirements-gpu.txt
+COPY *.py ./
+COPY scripts/ ./scripts/
+COPY legal_data/ ./legal_data/
+RUN useradd -u 10001 -m -s /usr/sbin/nologin appuser && mkdir -p /var/lib/pii-work/tmp /models/ner_int8 \
+ && chown -R appuser:appuser /var/lib/pii-work /models /app
+USER appuser
+CMD ["python", "scripts/start_worker.py"]

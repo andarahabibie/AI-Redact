@@ -1,0 +1,3 @@
+# Pasang SETELAH requirements.txt pada image GPU dengan CUDA 12.8 + cuDNN 9.
+# Hapus onnxruntime CPU sebelum memasang onnxruntime-gpu, keduanya tidak boleh coexist.
+onnxruntime-gpu==1.26.0

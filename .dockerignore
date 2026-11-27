@@ -1,0 +1,12 @@
+.env
+.git
+certs/
+*.ipynb
+__pycache__/
+.pytest_cache/
+*.pyc
+*.zip
+*.pdf
+*.txt
+!requirements.txt
+!requirements-gpu.txt

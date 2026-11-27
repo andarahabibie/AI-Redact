@@ -1,0 +1,10 @@
+# Jalankan hanya jika driver NVIDIA + NVIDIA Container Toolkit sudah tersedia.
+services:
+  worker:
+    build: {context: ., dockerfile: Dockerfile.gpu}
+    gpus: all
+    environment:
+      PII_OCR_CUDA: "1"
+      PII_REQUIRE_GPU: "1"
+      PII_OCR_WORKERS: "1"
+    mem_limit: 12g
